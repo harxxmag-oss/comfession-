@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ek Khaas Baat</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap');
+
+  :root{
+    --rose-deep:#7a1f3d;
+    --rose-mid:#b5395c;
+    --blush:#f7e3e9;
+    --cream:#fff8f3;
+    --gold:#c9974d;
+    --ink:#3a1420;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(181,57,92,0.15), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(201,151,77,0.12), transparent 45%),
+      var(--cream);
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    position:relative;
+  }
+
+  .hearts{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .heart{
+    position:absolute;
+    bottom:-10%;
+    font-size:1.4rem;
+    color:var(--rose-mid);
+    opacity:0.5;
+    animation:float 9s linear infinite;
+  }
+  @keyframes float{
+    0%{transform:translateY(0) rotate(0deg);opacity:0;}
+    10%{opacity:0.5;}
+    90%{opacity:0.4;}
+    100%{transform:translateY(-110vh) rotate(25deg);opacity:0;}
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    max-width:560px;
+    width:100%;
+    background:rgba(255,255,255,0.72);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(201,151,77,0.35);
+    border-radius:2px;
+    padding:56px 44px;
+    box-shadow:0 30px 60px -20px rgba(122,31,61,0.25);
+  }
+
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+    text-align:center;
+    margin-bottom:18px;
+    font-weight:500;
+  }
+
+  h1{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:2.1rem;
+    text-align:center;
+    color:var(--rose-deep);
+    margin-bottom:8px;
+    line-height:1.3;
+  }
+
+  .divider{
+    width:60px;
+    height:2px;
+    background:var(--gold);
+    margin:20px auto 32px;
+  }
+
+  p{
+    font-size:1.02rem;
+    line-height:1.9;
+    margin-bottom:20px;
+    color:var(--ink);
+  }
+
+  .highlight{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.35rem;
+    color:var(--rose-mid);
+    text-align:center;
+    margin:32px 0;
+    font-weight:600;
+  }
+
+  .question-block{
+    text-align:center;
+    margin:40px 0 32px;
+    padding:28px 20px;
+    background:var(--blush);
+    border-radius:2px;
+    border:1px solid rgba(181,57,92,0.2);
+  }
+
+  .question-block .q{
+    font-family:'Playfair Display', serif;
+    font-size:1.6rem;
+    color:var(--rose-deep);
+    margin-bottom:20px;
+  }
+
+  .buttons{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  button{
+    font-family:'Poppins', sans-serif;
+    font-size:0.95rem;
+    font-weight:500;
+    padding:13px 30px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    border:1px solid transparent;
+  }
+
+  #yesBtn{
+    background:var(--rose-deep);
+    color:var(--cream);
+  }
+  #yesBtn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px -8px rgba(122,31,61,0.5);
+  }
+
+  #noBtn{
+    background:transparent;
+    border-color:var(--rose-deep);
+    color:var(--rose-deep);
+  }
+  #noBtn:hover{
+    background:rgba(122,31,61,0.06);
+  }
+
+  .footer-note{
+    text-align:center;
+    font-size:0.85rem;
+    color:#8a6b73;
+    margin-top:28px;
+    font-style:italic;
+  }
+
+  .result{
+    display:none;
+    text-align:center;
+    font-family:'Playfair Display', serif;
+    font-size:1.5rem;
+    color:var(--rose-deep);
+    margin-top:24px;
+    animation:fadeIn 0.5s ease forwards;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  @media (max-width:480px){
+    .card{padding:40px 26px;}
+    h1{font-size:1.7rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="heartsContainer"></div>
+
+<div class="card">
+  <div class="eyebrow">Ek Khaas Baat</div>
+  <h1>Agar tum ye padh rahi ho...</h1>
+  <div class="divider"></div>
+
+  <p>Sabse pehle... I'm really sorry. Agar maine kabhi jaan-boojhkar ya anjaane mein tumhe hurt kiya ho, ya meri kisi baat se tumhe bura laga ho, to dil se maafi maangta hoon. Mera kabhi bhi tumhe takleef dene ka irada nahi tha.</p>
+
+  <p>Pichhle kuch waqt se ek baat mere dil mein thi. Main use aur chhupa nahi pa raha.</p>
+
+  <p>Mujhe tum bahut pasand ho. Tumhari smile, tumhari simplicity aur tumhara hona meri life ko alag feel karata hai. Shayad main perfect nahi hoon, lekin meri feelings bilkul sachchi hain.</p>
+
+  <div class="highlight">Aaj main sirf ek sawaal poochna chahta hoon...</div>
+
+  <div class="question-block">
+    <div class="q">Will You Be My Girlfriend? ❤️</div>
+    <div class="buttons">
+      <button id="yesBtn" onclick="showResult('yes')">Yes ❤️</button>
+      <button id="noBtn" onclick="showResult('no')">No</button>
+    </div>
+    <div class="result" id="resultYes">Ye meri zindagi ke sabse khoobsurat palon mein se ek hoga. Shukriya. 🌹</div>
+    <div class="result" id="resultNo">Main tumhare faisle ki hamesha respect karunga. Tumhare liye meri respect kabhi kam nahi hogi. 🌸</div>
+  </div>
+
+  <p style="font-size:0.9rem; color:#8a6b73;">Main tum par koi pressure nahi daal raha. Meh tum yeh nhi bol rha huu ke tum mujhe milne aao, yeh nahi bol rha huu ke roz milna zaroori hai. Agar tumhe laga meh tumhara physical touch karunga — yeh meh aisa vaisa kuch nahi karna chahta, meh tumhari permission ke bina tumhe touch bhi nahi karunga. Mujhe lagta hai tumhe ek perfect ladka chahiye aur mujhe bas ek trustful ladki chahiye, tum bilkul aisi ho.</p>
+
+  <p style="font-size:0.9rem; color:#8a6b73; text-align:center;">Thank you itna waqt dekar meri baat padhne ke liye.</p>
+
+  <div class="footer-note">Itna waqt dene ke liye shukriya — jo bhi jawaab ho, respect hamesha rahegi.</div>
+</div>
+
+<script>
+  const container = document.getElementById('heartsContainer');
+  const symbols = ['❤','♥','❥'];
+  for(let i=0;i<24;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = Math.random()*100 + '%';
+    h.style.animationDelay = (Math.random()*9) + 's';
+    h.style.animationDuration = (7 + Math.random()*6) + 's';
+    h.style.fontSize = (1 + Math.random()*1.4) + 'rem';
+    container.appendChild(h);
+  }
+
+  function showResult(type){
+    document.getElementById('resultYes').style.display = 'none';
+    document.getElementById('resultNo').style.display = 'none';
+    document.getElementById(type === 'yes' ? 'resultYes' : 'resultNo').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
